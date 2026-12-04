@@ -4,13 +4,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="./index.js"></script>
-    <title>WebPackTemplate</title>
+    <title>ToDoList</title>
 </head>
 <body>
-    <div>
+    <div class="title">
         <h1>
-            Hello Mufaka
+            TODO App
         </h1>
+        <p>Date</p>
+        <p>Frankie PIC</p>
+    </div>
+
+    <div class="nav-container">
+        <h2>Navigation</h2>
+        <nav class="btn-tabs">
+            <button class="btn-upcoming">Upcoming</button>
+            <button class="btn-all-tasks">All Tasks</button>
+            <button class="btn-completed">Completed</button>
+            <button class="btn-dropdown">Projects</button>
+                <ul class="dropdown-content">
+                    <li>
+                        <button class="dropdown-item">Project 1</button>
+                    </li>
+                    <li>
+                        <button class="dropdown-item">Project 2</button>
+                    </li>
+                    <li>
+                        <button class="dropdown-item">Project 3</button>
+                    </li>
+                    <button id="btn-add-project">Add Project</button>
+                </ul>
+        </nav>
+    </div>
+
+    <div class="content-container">
+        <div id="content">
+            <!-- Content will be added here -->
+        </div>
     </div>
 </body>
 </html>
