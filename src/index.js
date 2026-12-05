@@ -3,14 +3,9 @@ import { makeUpcomingPage } from "./upcoming.js";
 import { makeAllTasksPage } from "./allTasks.js";
 import { makeCompletedPage } from "./completed.js";
 import { makeProjectsPage } from "./projects.js";
+import { Todo } from "./todo.js";
+import { Project } from "./project.js";
 
-
-
-const upcomingBtn = document.querySelector('.btn-upcoming');
-upcomingBtn.addEventListener('click', () => {
-    document.querySelector('#content').innerHTML = '';
-    makeUpcomingPage();
-});
 
 
 const allTasksBtn = document.querySelector('.btn-all-tasks');
@@ -31,5 +26,4 @@ projectsBtn.addEventListener('click', () => {
     document.querySelector('#content').innerHTML = '';
     makeProjectsPage();
 });
-
  
