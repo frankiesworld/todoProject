@@ -1,24 +1,31 @@
 import { Todo } from './todo.js';
 import { Project } from './project.js';
 import { parseISO, startOfToday, addDays, isWithinInterval } from "date-fns";
+import { saveProjects, loadProjects } from "./storage.js";
 
 class ProjectManager {
     constructor() {
         this.projects = [];
-        this.currentProject = null;
 
-        if (this.projects.length === 0) {
-            this.currentProject = new Project('Place Project');
-            this.currentProject.addTask(new Todo('Task 1', 'Description 1', '2023-04-01', 'High', 'Notes 1'));
-            this.currentProject.addTask(new Todo('Task 2', 'Description 2', '2023-04-02', 'Medium', 'Notes 2'));
-            this.currentProject.addTask(new Todo('Task 3', 'Description 3', '2023-04-03', 'Low', 'Notes 3'));
-            this.projects.push(this.currentProject);
+        const loaded = loadProjects();
+        if (loaded) {
+            this.projects = loaded;
+        } else {
+            const defaultProject = new Project('Default Project');
+            defaultProject.addTask(new Todo('Task 1', 'Description 1', '2026-12-10', 'High', 'Notes 1'));
+            defaultProject.addTask(new Todo('Task 2', 'Description 2', '2026-12-12', 'Medium', 'Notes 2'));
+            defaultProject.addTask(new Todo('Task 3', 'Description 3', '2026-12-20', 'Low', 'Notes 3'));
+            this.projects.push(defaultProject);
+            this.save();
         }
+
+        this.currentProject = this.projects[0];
     }
     addProject(title) {
         const project = new Project(title);
         this.projects.push(project);
         this.currentProject = project;
+        this.save();
         return project;
     }
     removeProject(id) {
@@ -27,6 +34,11 @@ class ProjectManager {
             return;
         }
         this.projects.splice(index, 1);
+
+        if (this.currentProject.id === id) {
+            this.currentProject = this.projects[0];
+        }
+        this.save();
     }
     getProjects() {
         return this.projects;
@@ -51,7 +63,35 @@ class ProjectManager {
             }
         });
     }
+    addTask(projectId, todo) {
+        const project = this.getProject(projectId);
+        if (project) {
+            project.addTask(todo);
+            this.save();
+        }
+    }
+    removeTask(projectId, taskId) {
+        const project = this.getProject(projectId); 
+        if (project) {
+            project.removeTask(taskId);
+            this.save();
+        }
+    }
+    toggleTask(projectId, taskId) {
+        const project = this.getProject(projectId);
+        if (project) {
+            const task = project.getTask(taskId);
+            if (task) {
+                task.toggleComplete();
+                this.save();
+            }
+        }
+    }
+    save() {
+        saveProjects(this.projects);
+    }
 }
+
 
 
 const projectManager = new ProjectManager();
