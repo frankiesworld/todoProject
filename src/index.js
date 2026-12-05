@@ -5,6 +5,8 @@ import { makeCompletedPage } from "./completed.js";
 import { makeProjectsPage } from "./projects.js";
 import { Todo } from "./todo.js";
 import { Project } from "./project.js";
+import { projectManager } from "./projectManager.js";
+
 
 
 
