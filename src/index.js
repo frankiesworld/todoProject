@@ -10,15 +10,6 @@ import { addDays, format } from "date-fns";
 import { saveProjects, loadProjects } from "./storage.js";
 
 
-console.log("After reload:", projectManager.getProjects().map(p => p.title));
-const gym = projectManager.getProjects()[1];
-console.log("Gym tasks:", gym.tasks.map(t => `${t.title} (done: ${t.completed})`));
-
-// Bonus: methods still work on loaded data
-gym.tasks[0].toggleComplete();
-console.log("Toggled again:", gym.tasks[0].completed);   
-
-
 
 
 const allTasksBtn = document.querySelector('.btn-all-tasks');
