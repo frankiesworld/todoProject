@@ -1,5 +1,6 @@
 import { Todo } from './todo.js';
 import { Project } from './project.js';
+import { parseISO, startOfToday, addDays, isWithinInterval } from "date-fns";
 
 class ProjectManager {
     constructor() {
@@ -15,8 +16,10 @@ class ProjectManager {
         }
     }
     addProject(title) {
-        this.projects.push(new Project(title));
-        this.currentProject = this.projects[this.projects.length - 1];
+        const project = new Project(title);
+        this.projects.push(project);
+        this.currentProject = project;
+        return project;
     }
     removeProject(id) {
         const index = this.projects.findIndex(project => project.id === id);
@@ -31,6 +34,22 @@ class ProjectManager {
     getProject(id) {
         const project = this.projects.find(project => project.id === id);
         return project;
+    }
+    getAllTasks() {
+       return this.projects.flatMap(project => project.tasks);
+    }
+    getCompletedTasks() {
+        return this.getAllTasks().filter(task => task.completed);
+    }
+    getUpcomingTasks() {
+        const start = startOfToday();
+        const end = addDays(start, 7);
+        return this.getAllTasks().filter(task => {
+            const dueDate = parseISO(task.dueDate);
+            if (!task.completed) {
+                return isWithinInterval(dueDate, { start, end });
+            }
+        });
     }
 }
 
