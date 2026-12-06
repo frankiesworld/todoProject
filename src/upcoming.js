@@ -1,26 +1,30 @@
+import { projectManager } from "./projectManager.js";
+import { createTaskCard } from "./taskCard.js";
+
 function makeUpcomingPage() {
     const content = document.querySelector('#content')
 
-    //Upcoming PageContainer
     const wrapper = document.createElement('div')
-    wrapper.classList.add('upcoming-page-container')
+    wrapper.classList.add('upcoming-page-container')    
 
-    //Upcoming Page Title
-    const upcomingTitle = document.createElement('h2')
-    upcomingTitle.textContent = 'Upcoming Tasks'
-    wrapper.appendChild(upcomingTitle)
+    const upcomingTasksTitle = document.createElement('h2')
+    upcomingTasksTitle.textContent = 'Upcoming Tasks'
+    wrapper.appendChild(upcomingTasksTitle)
 
-    //Upcoming Task List
-    const upcomingTaskList = document.createElement('ul')
-    wrapper.appendChild(upcomingTaskList)
+    const tasks = projectManager.getUpcomingTasks()
     
-    //Add Task Button
-    const addTaskButton = document.createElement('button')
-    addTaskButton.classList.add('add-task-button')
-    addTaskButton.textContent = 'Add Task'
-    wrapper.appendChild(addTaskButton)
-    content.appendChild(wrapper)
+    tasks.forEach(task => {
+        const card = createTaskCard(task)
+        wrapper.appendChild(card)
+    })
 
+    if (tasks.length === 0) {
+        const noTasks = document.createElement('p')
+        noTasks.textContent = 'Nothing due this Week!'
+        wrapper.appendChild(noTasks)
+    }
+
+    content.appendChild(wrapper)
 }
 
 

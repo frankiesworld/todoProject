@@ -3,12 +3,9 @@ import { makeUpcomingPage } from "./upcoming.js";
 import { makeAllTasksPage } from "./allTasks.js";
 import { makeCompletedPage } from "./completed.js";
 import { makeProjectsPage } from "./projects.js";
-import { Todo } from "./todo.js";
-import { Project } from "./project.js";
 import { projectManager } from "./projectManager.js";
 import { addDays, format } from "date-fns";
-import { saveProjects, loadProjects } from "./storage.js";
-
+import { createTaskCard } from "./taskCard.js";
 
 
 
@@ -30,4 +27,12 @@ projectsBtn.addEventListener('click', () => {
     document.querySelector('#content').innerHTML = '';
     makeProjectsPage();
 });
- 
+
+const upcomingBtn = document.querySelector('.btn-upcoming');
+upcomingBtn.addEventListener('click', () => {
+    document.querySelector('#content').innerHTML = '';
+    makeUpcomingPage();
+    
+});
+
+makeAllTasksPage();

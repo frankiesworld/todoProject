@@ -1,3 +1,6 @@
+import { projectManager } from "./projectManager.js";
+import { createTaskCard } from "./taskCard.js";
+
 function makeAllTasksPage() {
     const content = document.querySelector('#content')
 
@@ -8,9 +11,12 @@ function makeAllTasksPage() {
     allTasksTitle.textContent = 'All Tasks'
     wrapper.appendChild(allTasksTitle)
 
-    const allTasksList = document.createElement('ul')
-    allTasksList.classList.add('all-tasks-list')
-    wrapper.appendChild(allTasksList)
+    const tasks = projectManager.getAllTasks()
+    tasks.forEach(task => {
+        const card = createTaskCard(task)
+        wrapper.appendChild(card)
+    })
+
     content.appendChild(wrapper)
 }
 
