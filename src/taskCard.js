@@ -18,6 +18,15 @@ function createTaskCard(task, onChange = () => {}) {
     taskDate.textContent = task.dueDate
     card.appendChild(taskDate)
 
+    const checkBox = document.createElement('input')
+    checkBox.type = 'checkbox'
+    checkBox.checked = task.completed
+    checkBox.addEventListener('change', () => {
+        projectManager.toggleTask(task.id)
+        onChange()
+    });
+    card.appendChild(checkBox)
+
     const deleteBtn = document.createElement('button')
     deleteBtn.textContent = 'Delete'
     deleteBtn.classList.add('delete-btn')

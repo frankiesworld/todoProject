@@ -69,23 +69,7 @@ class ProjectManager {
             project.addTask(todo);
             this.save();
         }
-    }
-    removeTask(projectId, taskId) {
-        const project = this.getProject(projectId); 
-        if (project) {
-            project.removeTask(taskId);
-            this.save();
-        }
-    }
-    toggleTask(projectId, taskId) {
-        const project = this.getProject(projectId);
-        if (project) {
-            const task = project.getTask(taskId);
-            if (task) {
-                task.toggleComplete();
-                this.save();
-            }
-        }
+    
     }
     save() {
         saveProjects(this.projects);
@@ -96,6 +80,16 @@ class ProjectManager {
             project.removeTask(taskId);
             this.save();
         }
+    }
+    toggleTask(taskId) {
+        const project = this.projects.find(project => project.getTask(taskId));
+        if (project) {
+            const task = project.getTask(taskId);
+            if (task) {
+                task.toggleComplete();
+                this.save();
+            }
+        }    
     }
 }
 
