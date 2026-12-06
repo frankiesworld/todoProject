@@ -90,6 +90,13 @@ class ProjectManager {
     save() {
         saveProjects(this.projects);
     }
+    deleteTask(taskId) {
+        const project = this.projects.find(project => project.getTask(taskId));
+        if (project) {
+            project.removeTask(taskId);
+            this.save();
+        }
+    }
 }
 
 

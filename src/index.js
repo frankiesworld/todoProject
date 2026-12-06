@@ -9,6 +9,8 @@ import { createTaskCard } from "./taskCard.js";
 
 
 
+
+
 const allTasksBtn = document.querySelector('.btn-all-tasks');
 allTasksBtn.addEventListener('click', () => {
     document.querySelector('#content').innerHTML = '';
