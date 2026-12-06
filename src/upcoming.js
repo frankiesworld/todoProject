@@ -14,7 +14,10 @@ function makeUpcomingPage() {
     const tasks = projectManager.getUpcomingTasks()
     
     tasks.forEach(task => {
-        const card = createTaskCard(task)
+        const card = createTaskCard(task, () => {
+            content.innerHTML = '';
+            makeUpcomingPage();
+        })
         wrapper.appendChild(card)
     })
 

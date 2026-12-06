@@ -13,7 +13,11 @@ function makeAllTasksPage() {
 
     const tasks = projectManager.getAllTasks()
     tasks.forEach(task => {
-        const card = createTaskCard(task)
+        const card = createTaskCard(task, () => {
+            content.innerHTML = '';
+            makeAllTasksPage();
+
+        });
         wrapper.appendChild(card)
     })
 

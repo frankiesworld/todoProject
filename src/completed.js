@@ -14,9 +14,13 @@ function makeCompletedPage() {
     const tasks = projectManager.getCompletedTasks()
     
     tasks.forEach(task => {
-        const card = createTaskCard(task)
+        const card = createTaskCard(task, () => {
+            content.innerHTML = '';
+            makeCompletedPage();
+        });
+
         wrapper.appendChild(card)
-    })
+    });
 
     if (tasks.length === 0) {
         const noTasks = document.createElement('p')
