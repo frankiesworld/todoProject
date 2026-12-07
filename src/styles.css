@@ -28,6 +28,14 @@ body {
     margin-top: 1rem;
 }
 
+.dropdown-container { 
+    display: none; 
+}
+
+.dropdown-container.open { 
+    display: block; 
+}
+
 #content {
     display: flex;
     flex-direction: column;

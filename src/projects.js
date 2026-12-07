@@ -4,38 +4,62 @@ import { createTaskCard } from "./taskCard.js";
 
 
 function renderProjectsList() {
-    const list = document.querySelector('#project-list')
+    const list = document.querySelector('#project-list');
     list.innerHTML = '';
-    const projects = projectManager.getProjects()
+    const projects = projectManager.getProjects();
     projects.forEach(project => {
-        const li = document.createElement('li')
-        const btn = document.createElement('button')
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
         btn.textContent = project.title;
         btn.addEventListener('click', () => {
             document.querySelector('#content').innerHTML = '';
-            makeProjectsPage(project)
+            makeProjectsPage(project);
         });
-        li.appendChild(btn)
-        list.appendChild(li)
+        li.appendChild(btn);
+        list.appendChild(li);
     });
 
 }
 
 
 function setUpAddProjectButton() {
-    const addProjectBtn = document.querySelector('#btn-add-project')
-    addProjectBtn.addEventListener('click', () => {
+    const addProjectBtn = document.querySelector('#btn-add-project');
+    const dialog = document.querySelector('#project-dialog');
+    const cancelDialog = document.querySelector('#cancel-project');
+    const projectForm = document.querySelector('#project-form');
+    const projectName = document.querySelector('#project-name');
+
         
+    addProjectBtn.addEventListener('click', () => {
+        dialog.showModal();
+    });
+
+    cancelDialog.addEventListener('click', () => {
+        dialog.close();
+    });
+
+    projectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+       
+        const title = projectName.value.trim();
+        if (title === '')
+            return;
+        
+        projectManager.addProject(title);
+        renderProjectsList();
+        
+        projectForm.reset();
+        dialog.close();
     });
 
 }
 
 
 function makeProjectsPage(project) {
-    const content = document.querySelector('#content')
+    const content = document.querySelector('#content');
 
-    const wrapper = document.createElement('div')
-    wrapper.classList.add('projects-container')    
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('projects-container');    
 
     const projectsTitle = document.createElement('h2')
     projectsTitle.textContent = project.title
@@ -62,4 +86,4 @@ function makeProjectsPage(project) {
 
 
 
-export { makeProjectsPage, renderProjectsList }
+export { makeProjectsPage, renderProjectsList, setUpAddProjectButton }

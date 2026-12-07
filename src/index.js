@@ -2,7 +2,7 @@ import "./styles.css";
 import { makeUpcomingPage } from "./upcoming.js";
 import { makeAllTasksPage } from "./allTasks.js";
 import { makeCompletedPage } from "./completed.js";
-import { makeProjectsPage, renderProjectsList } from "./projects.js";
+import { makeProjectsPage, renderProjectsList, setUpAddProjectButton } from "./projects.js";
 import { projectManager } from "./projectManager.js";
 import { addDays, format } from "date-fns";
 import { createTaskCard } from "./taskCard.js";
@@ -24,8 +24,7 @@ completedBtn.addEventListener('click', () => {
 
 const projectsBtn = document.querySelector('.btn-dropdown');
 projectsBtn.addEventListener('click', () => {
-    document.querySelector('#content').innerHTML = '';
-    makeProjectsPage();
+    document.querySelector('.dropdown-container').classList.toggle('open');
 });
 
 const upcomingBtn = document.querySelector('.btn-upcoming');
@@ -37,5 +36,5 @@ upcomingBtn.addEventListener('click', () => {
 
 
 renderProjectsList();
-
+setUpAddProjectButton();
 makeAllTasksPage();
