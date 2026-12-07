@@ -12,7 +12,7 @@ class ProjectManager {
             this.projects = loaded;
         } else {
             const defaultProject = new Project('Default Project');
-            defaultProject.addTask(new Todo('Task 1', 'Description 1', '2026-12-10', 'High', 'Notes 1'));
+            defaultProject.addTask(new Todo('Laundry', 'seperate gym clothes with casual', '2026-12-10', 'High', 'Notes 1'));
             defaultProject.addTask(new Todo('Task 2', 'Description 2', '2026-12-12', 'Medium', 'Notes 2'));
             defaultProject.addTask(new Todo('Task 3', 'Description 3', '2026-12-20', 'Low', 'Notes 3'));
             this.projects.push(defaultProject);
