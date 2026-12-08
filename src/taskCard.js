@@ -1,4 +1,5 @@
 import { projectManager } from "./projectManager.js";
+import { openEditDialog } from "./editTaskForm.js";
 
 
 function createTaskCard(task, onChange = () => {}) {
@@ -37,6 +38,16 @@ function createTaskCard(task, onChange = () => {}) {
     });
 
     card.appendChild(deleteBtn)
+
+
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Edit';
+    editBtn.classList.add('edit-btn');
+
+    editBtn.addEventListener('click', () => {
+        openEditDialog(task, onChange);
+    });
+    card.appendChild(editBtn);
 
 
     return card;

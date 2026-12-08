@@ -69,5 +69,29 @@
             <button type="submit">Add</button>
         </form>
     </dialog>
+
+    <dialog id="edit-task-dialog">
+                <form id="edit-task-form">
+                    <label for="edit-task-name">Task name</label>
+                        <input type="text" id="edit-task-name" required>
+                    <label for="edit-task-description">Task description</label>
+                        <textarea id="edit-task-description"></textarea>
+                    <label for="edit-task-due-date">Due date</label>
+                        <input type="date" id="edit-task-due-date" required>
+                    <label for="edit-task-priority">Priority</label>
+                        <select id="edit-task-priority" required>
+                            <option value="low">low</option>
+                            <option value="medium">medium</option>
+                            <option value="high">high</option>
+                        </select>
+                    <label for="edit-task-notes">Notes</label>
+                        <textarea id="edit-task-notes"></textarea>
+                    <label for="edit-task-project">Project</label>
+                        <select id="edit-task-project" required></select>
+
+                    <button type="button" id="cancel-edit-task">Cancel</button>
+                    <button type="submit" id="save-task">Save</button>
+                </form>
+            </dialog>
 </body>
 </html>

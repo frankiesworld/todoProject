@@ -4,7 +4,7 @@ import { makeAllTasksPage } from "./allTasks.js";
 import { makeCompletedPage } from "./completed.js";
 import { renderProjectsList, setUpAddProjectButton } from "./projects.js";
 import { setUpAddTaskButton } from "./taskForm.js";
-
+import { setUpEditTaskDialog } from "./editTaskForm.js";
 
 
 
@@ -39,3 +39,4 @@ renderProjectsList();
 setUpAddProjectButton();
 makeAllTasksPage();
 setUpAddTaskButton();
+setUpEditTaskDialog(); 

@@ -102,6 +102,23 @@ class ProjectManager {
             }
         }
     }
+    moveTask(taskId, newProjectId) {
+        const fromProject = this.projects.find(project => project.getTask(taskId));
+        const toProject = this.projects.find(project => project.id === newProjectId);
+
+        if (!fromProject || !toProject) {
+            return;
+        }
+        if (fromProject === toProject) {
+            return;
+        }
+
+        const task = fromProject.getTask(taskId);
+        fromProject.removeTask(taskId);
+        toProject.addTask(task);
+        this.save();
+    }
+
 }
 
 
