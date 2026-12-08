@@ -50,6 +50,39 @@ function createTaskCard(task, onChange = () => {}) {
     card.appendChild(editBtn);
 
 
+
+    const details = document.createElement('div');
+    details.classList.add('task-details');
+
+    const description = document.createElement('p');
+    description.textContent = `Description: ${task.description}`;
+    details.appendChild(description);
+
+    const notes = document.createElement('p');
+    notes.textContent = `Notes: ${task.notes}`;
+    details.appendChild(notes);
+
+    const taskProject = projectManager.getProjects().find(p => p.getTask(task.id));
+
+    const project = document.createElement('p');
+    project.textContent = `Project: ${taskProject.title}`;
+    details.appendChild(project);
+
+
+    card.appendChild(details);
+
+    const detailsBtn = document.createElement('button');
+    detailsBtn.textContent = 'Details';
+
+    detailsBtn.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('expanded');
+        detailsBtn.textContent = isOpen ? 'Hide' : 'Show'; 
+    });
+
+
+    card.appendChild(detailsBtn);
+
+
     return card;
 }
 
