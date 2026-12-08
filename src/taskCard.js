@@ -1,5 +1,7 @@
 import { projectManager } from "./projectManager.js";
 import { openEditDialog } from "./editTaskForm.js";
+import { format, parseISO, isToday, isTomorrow, isPast } from "date-fns";
+
 
 
 function createTaskCard(task, onChange = () => {}) {
@@ -11,13 +13,28 @@ function createTaskCard(task, onChange = () => {}) {
     priority.textContent = task.priority;
     card.appendChild(priority)
 
+
     const taskTitle = document.createElement('h2')
     taskTitle.textContent = task.title
     card.appendChild(taskTitle)
 
+
     const taskDate = document.createElement('p')
-    taskDate.textContent = task.dueDate
-    card.appendChild(taskDate)
+    const dueDate = parseISO(task.dueDate);
+    let dateText;
+    if (isToday(dueDate)) {
+        dateText = 'Today';
+    } else if (isTomorrow(dueDate)) {
+        dateText = 'Tomorrow';
+    } else if (isPast(dueDate) && !task.completed) {
+        dateText = `Overdue · ${format(dueDate, 'MMM d')}`;
+        taskDate.classList.add('overdue');
+    } else {
+        dateText = format(dueDate, 'MMM d');
+    }
+    taskDate.textContent = dateText;
+    card.appendChild(taskDate);
+
 
     const checkBox = document.createElement('input')
     checkBox.type = 'checkbox'

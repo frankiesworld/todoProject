@@ -63,3 +63,7 @@ body {
 .task-card.expanded .task-details { 
     display: block; 
 }
+
+.overdue {
+    color: red;
+}
