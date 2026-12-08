@@ -91,6 +91,17 @@ class ProjectManager {
             }
         }    
     }
+    updateTask(taskId, newValues) {
+        const project = this.projects.find(project => project.getTask(taskId));
+
+        if (project) {
+            const task = project.getTask(taskId);
+            if (task) {
+                task.update(newValues.title, newValues.description, newValues.dueDate, newValues.priority, newValues.notes);
+                this.save();
+            }
+        }
+    }
 }
 
 

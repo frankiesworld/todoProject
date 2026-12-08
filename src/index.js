@@ -6,6 +6,8 @@ import { renderProjectsList, setUpAddProjectButton } from "./projects.js";
 import { setUpAddTaskButton } from "./taskForm.js";
 
 
+
+
 const allTasksBtn = document.querySelector('.btn-all-tasks');
 allTasksBtn.addEventListener('click', () => {
     document.querySelector('#content').innerHTML = '';
@@ -30,7 +32,6 @@ upcomingBtn.addEventListener('click', () => {
     makeUpcomingPage();
     
 });
-
 
 
 
