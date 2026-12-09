@@ -6,7 +6,9 @@ body {
     grid-template-columns: 10rem 1fr;
     grid-template-rows: 10rem 1fr;
     margin: 0;
-
+    font-family: 'Amatic SC', 'Arial', sans-serif;
+    font-size: 1.2rem;
+    font-weight: bolder;
 }
 
 #profile-container {
@@ -50,7 +52,7 @@ body {
     height: 3rem;
 }
 
-.btn-upcoming:hover, .btn-all-tasks:hover, .btn-completed:hover, .btn-dropdown:hover  {
+.btn-upcoming:hover, .btn-all-tasks:hover, .btn-completed:hover, .btn-dropdown:hover {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
@@ -59,7 +61,31 @@ body {
 }
 
 .dropdown-container.open { 
-    display: block; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+
+#btn-add-project {
+    width: 50%;
+    background-color: rgb(26, 128, 48);
+    border: none;
+    border-radius: 10px;
+    height: 2rem;    
+}
+
+#project-list > li > button {
+    width: 100%;
+    background-color: rgb(162, 236, 215);
+    border: none;
+    height: 2rem;
+}
+
+#project-list > li > button:hover {
+    background-color: rgb(61, 161, 106, 0.5);
+
 }
 
 #content {
