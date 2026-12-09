@@ -5,6 +5,8 @@ body {
     display: grid;
     grid-template-columns: 10rem 1fr;
     grid-template-rows: 10rem 1fr;
+    margin: 0;
+
 }
 
 #profile-container {
@@ -22,11 +24,15 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+    border-bottom: 1px solid black;
 }
 
 .nav-container {
     display: flex;
     flex-direction: column;
+    gap: 20%;
+    border: 1px solid black;
+
 }
 
 .btn-tabs {
@@ -35,6 +41,17 @@ body {
     justify-content: space-between;
     align-items: center;
     margin-top: 1rem;
+}
+
+.btn-upcoming, .btn-all-tasks, .btn-completed, .btn-dropdown {
+    width: 100%;
+    background-color: rgb(162, 236, 215);
+    border: none;
+    height: 3rem;
+}
+
+.btn-upcoming:hover, .btn-all-tasks:hover, .btn-completed:hover, .btn-dropdown:hover  {
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .dropdown-container { 
