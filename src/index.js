@@ -5,6 +5,7 @@ import { makeCompletedPage } from "./completed.js";
 import { renderProjectsList, setUpAddProjectButton } from "./projects.js";
 import { setUpAddTaskButton } from "./taskForm.js";
 import { setUpEditTaskDialog } from "./editTaskForm.js";
+import { format } from "date-fns";
 
 
 
@@ -32,6 +33,10 @@ upcomingBtn.addEventListener('click', () => {
     makeUpcomingPage();
     
 });
+
+const todaysDate = document.querySelector('#todays-date');
+todaysDate.textContent = format(new Date(), 'EEEE, MMM d');
+
 
 
 
