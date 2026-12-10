@@ -11,6 +11,9 @@ function makeAllTasksPage() {
     allTasksTitle.textContent = 'All Tasks'
     wrapper.appendChild(allTasksTitle)
 
+    const grid = document.createElement('div')
+    grid.classList.add('all-tasks-grid')
+
     const tasks = projectManager.getAllTasks()
     tasks.forEach(task => {
         const card = createTaskCard(task, () => {
@@ -18,9 +21,10 @@ function makeAllTasksPage() {
             makeAllTasksPage();
 
         });
-        wrapper.appendChild(card)
+        grid.appendChild(card)
     })
 
+    wrapper.appendChild(grid)
     content.appendChild(wrapper)
 }
 
