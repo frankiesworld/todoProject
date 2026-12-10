@@ -38,14 +38,20 @@ function createTaskCard(task, onChange = () => {}) {
     card.appendChild(taskDate);
 
     //card checkbox
-    const checkBox = document.createElement('input')
+    const checkBox = document.createElement('input');
+    checkBox.classList.add('task-checkbox');
     checkBox.type = 'checkbox'
     checkBox.checked = task.completed
+
+    //checkbox change event listener
     checkBox.addEventListener('change', () => {
         projectManager.toggleTask(task.id)
         onChange()
     });
-    card.appendChild(checkBox)
+    //checkBox Label
+    const checkBoxLabel = document.createElement('label');
+    checkBoxLabel.append(checkBox, ' Completed ');
+    card.appendChild(checkBoxLabel);
 
 
     //card details expanded

@@ -59,11 +59,14 @@ function makeProjectsPage(project) {
     const content = document.querySelector('#content');
 
     const wrapper = document.createElement('div');
-    wrapper.classList.add('projects-container');    
+    wrapper.classList.add('all-tasks-container');    
 
     const projectsTitle = document.createElement('h2')
     projectsTitle.textContent = project.title
     wrapper.appendChild(projectsTitle)
+
+    const grid = document.createElement('div');
+    grid.classList.add('all-tasks-grid');
 
     const tasks = project.tasks;
     tasks.forEach(task => {
@@ -71,7 +74,7 @@ function makeProjectsPage(project) {
             content.innerHTML = '';
             makeProjectsPage(project);
         });
-        wrapper.appendChild(card)
+        grid.appendChild(card);
     });
 
     if (tasks.length === 0) {
@@ -80,8 +83,8 @@ function makeProjectsPage(project) {
         wrapper.appendChild(noTasksMessage)
     };
     
-
-    content.appendChild(wrapper)
+    wrapper.appendChild(grid);
+    content.appendChild(wrapper);
 }
 
 

@@ -2,14 +2,17 @@ import { projectManager } from "./projectManager.js";
 import { createTaskCard } from "./taskCard.js";
 
 function makeCompletedPage() {
-    const content = document.querySelector('#content')
+    const content = document.querySelector('#content');
 
-    const wrapper = document.createElement('div')
-    wrapper.classList.add('completed-page-container')    
+    const wrapper = document.createElement('div');
+    wrapper.classList.add('all-tasks-container');    
 
-    const completedTasksTitle = document.createElement('h2')
-    completedTasksTitle.textContent = 'Completed Tasks'
-    wrapper.appendChild(completedTasksTitle)
+    const completedTasksTitle = document.createElement('h2');
+    completedTasksTitle.textContent = 'Completed Tasks';
+    wrapper.appendChild(completedTasksTitle);
+
+    const grid = document.createElement('div');
+    grid.classList.add('all-tasks-grid');
 
     const tasks = projectManager.getCompletedTasks()
     
@@ -19,7 +22,7 @@ function makeCompletedPage() {
             makeCompletedPage();
         });
 
-        wrapper.appendChild(card)
+        grid.appendChild(card)
     });
 
     if (tasks.length === 0) {
@@ -28,7 +31,8 @@ function makeCompletedPage() {
         wrapper.appendChild(noTasks)
     }
 
-    content.appendChild(wrapper)
+    wrapper.appendChild(grid);
+    content.appendChild(wrapper);
 }
 
 

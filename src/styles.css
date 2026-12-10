@@ -70,17 +70,27 @@ body {
 
 #btn-add-project {
     width: 50%;
-    background-color: rgb(26, 128, 48);
+    background-color: rgba(0, 0, 0, 0.5);
     border: none;
     border-radius: 10px;
     height: 2rem;    
 }
 
+#btn-add-project:hover {
+    background-color: rgb(61, 161, 106, 0.5);
+}
+
+#project-list > li::marker {
+    content: '📁 ';
+}
+
 #project-list > li > button {
     width: 100%;
-    background-color: rgb(162, 236, 215);
+    background-color: rgba(0, 0, 0, 0.5);
     border: none;
     height: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.8)
 }
 
 #project-list > li > button:hover {
@@ -106,12 +116,13 @@ body {
 
 .all-tasks-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: start;
     gap: 1rem;
     max-width: 48rem;
     margin-inline: auto;
     padding: 2rem;
+    justify-items: center;
 }
 
 .all-tasks-grid > .task-card {
@@ -128,11 +139,17 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    height: 10rem;
-    width: 10rem;
+    height: 11rem;
+    min-height: 11rem;
+    width: 11rem;
+    gap: 0.2rem;
+}
+
+.task-card > h2,
+.task-card > p {
+    margin: 0;
 }
 
 .task-card.expanded {
@@ -141,7 +158,7 @@ body {
     width: auto;
     flex-wrap: nowrap;
     overflow-wrap: anywhere;
-    border-radius: 4rem;
+    border-radius: 8rem;
 }
 
 .delete-btn, .edit-btn, .details-btn {
@@ -152,6 +169,17 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
     border-radius: 50%;
     border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.task-checkbox {
+    accent-color: rgb(18, 199, 33);
+    height: 1.1rem;
+    width: 1.1rem;
+    flex-shrink: 0;
+    cursor: pointer;
 }
 
 
@@ -174,6 +202,7 @@ body {
 
 .task-details { 
     display: none; 
+    align-self: stretch;
 }
 
 
