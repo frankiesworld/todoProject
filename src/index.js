@@ -8,30 +8,30 @@ import { setUpEditTaskDialog } from "./editTaskForm.js";
 import { format } from "date-fns";
 
 
-
 const allTasksBtn = document.querySelector('.btn-all-tasks');
-allTasksBtn.addEventListener('click', () => {
-    document.querySelector('#content').innerHTML = '';
-    makeAllTasksPage();
-});
-
-
+const upcomingBtn = document.querySelector('.btn-upcoming');
 const completedBtn = document.querySelector('.btn-completed');
-completedBtn.addEventListener('click', () => {
+
+function showPage(button, renderPage) {
+    document.querySelector('.nav-btn.active')?.classList.remove('active');
+    button.classList.add('active');
+
+    if (!renderPage) return;
+
     document.querySelector('#content').innerHTML = '';
-    makeCompletedPage();
-});
+    renderPage();
+}
+
+
+allTasksBtn.addEventListener('click', () => showPage(allTasksBtn, makeAllTasksPage));
+upcomingBtn.addEventListener('click', () => showPage(upcomingBtn, makeUpcomingPage));
+completedBtn.addEventListener('click', () => showPage(completedBtn, makeCompletedPage));
+
 
 const projectsBtn = document.querySelector('.btn-dropdown');
 projectsBtn.addEventListener('click', () => {
+    showPage(projectsBtn);
     document.querySelector('.dropdown-container').classList.toggle('open');
-});
-
-const upcomingBtn = document.querySelector('.btn-upcoming');
-upcomingBtn.addEventListener('click', () => {
-    document.querySelector('#content').innerHTML = '';
-    makeUpcomingPage();
-    
 });
 
 const todaysDate = document.querySelector('#todays-date');
@@ -42,6 +42,6 @@ todaysDate.textContent = format(new Date(), 'EEEE, MMM d');
 
 renderProjectsList();
 setUpAddProjectButton();
-makeAllTasksPage();
+showPage(allTasksBtn, makeAllTasksPage);
 setUpAddTaskButton();
 setUpEditTaskDialog(); 

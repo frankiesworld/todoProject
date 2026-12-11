@@ -34,7 +34,10 @@ body {
     flex-direction: column;
     gap: 20%;
     border: 1px solid black;
+}
 
+.nav-btn.active {
+    background-color: rgb(61, 161, 106, 0.5);
 }
 
 .btn-tabs {
@@ -55,6 +58,7 @@ body {
 .btn-upcoming:hover, .btn-all-tasks:hover, .btn-completed:hover, .btn-dropdown:hover {
     background-color: rgba(0, 0, 0, 0.5);
 }
+
 
 .dropdown-container { 
     display: none; 
