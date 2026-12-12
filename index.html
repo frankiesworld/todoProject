@@ -1,0 +1,104 @@
+<!doctype html><html lang=en><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0"><script type=module src=index.mjs></script><link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin=anonymous referrerpolicy=no-referrer><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Agrave+Pro:wght@100..700&family=Amatic+SC:wght@400;700&family=Chewy&family=Faustina:ital,wght@0,300..800;1,300..800&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel=stylesheet><title>ToDoList</title></head><body>
+    <div class=title>
+        <p id=todays-date>Date</p>
+        <h1>TODO</h1>
+        <div id=profile-container>
+            <h3>Frankie</h3>
+            <img src=7ee2ad8b93562cbde38a.png alt=muayThai id=profile-img>
+        </div>
+    </div>
+
+    <div class=nav-container>
+        <h2>Navigation</h2>
+        <nav class=btn-tabs>
+            <button class="btn-upcoming nav-btn">Upcoming</button>
+            <button class="btn-all-tasks nav-btn">All Tasks</button>
+            <button class="btn-completed nav-btn">Completed</button>
+            <button class="btn-dropdown nav-btn">Projects</button>
+            <div class=dropdown-container>
+                <ul class=dropdown-content id=project-list></ul>
+                <button id=btn-add-project></button>
+            </div>
+        </nav>
+    </div>
+
+    <div class=content-container>
+        <div id=add-task-container>
+            <button id=btn-add-task></button>
+            <dialog id=task-dialog>
+                <form id=task-form>
+                    <label for=task-name>Task name</label>
+                        <input type=text id=task-name required>
+                    <label for=task-description>Task description</label>
+                        <textarea id=task-description></textarea>
+                    <label for=task-due-date>Due date</label>
+                        <input type=date id=task-due-date required>
+                    <label for=task-priority>Priority</label>
+                        <select id=task-priority required>
+                            <option value=low>low</option>
+                            <option value=medium>medium</option>
+                            <option value=high>high</option>
+                        </select>
+                    <label for=task-notes>Notes</label>
+                        <textarea id=task-notes></textarea>
+                    <label for=task-project>Project</label>
+                        <select id=task-project required></select>
+
+                    <button type=button id=cancel-task>
+                        <i class="fa-solid fa-ban" aria-hidden=true></i>
+                    </button>    
+                    <button type=submit id=submit-task>
+                        <i class="fa-solid fa-plus" aria-hidden=true></i>
+                    </button>
+                </form>
+            </dialog>
+        </div>
+
+        <div id=content>
+            
+        </div>
+    </div>
+
+    <dialog id=project-dialog>
+        <form id=project-form>
+            <label for=project-name>Project name</label>
+            <input type=text id=project-name required>
+                <button type=button id=cancel-project aria-label="Cancel project">
+                    <i class="fa-solid fa-ban" aria-hidden=true></i>
+                </button>
+                <button type=submit id=submit-project aria-label="Submit project">
+                    <i class="fa-solid fa-plus" aria-hidden=true></i>
+                </button>
+        </form>
+    </dialog>
+
+    <dialog id=edit-task-dialog>
+                <form id=edit-task-form>
+                    <label for=edit-task-name>Task name</label>
+                        <input type=text id=edit-task-name required>
+                    <label for=edit-task-description>Task description</label>
+                        <textarea id=edit-task-description></textarea>
+                    <label for=edit-task-due-date>Due date</label>
+                        <input type=date id=edit-task-due-date required>
+                    <label for=edit-task-priority>Priority</label>
+                        <select id=edit-task-priority required>
+                            <option value=low>low</option>
+                            <option value=medium>medium</option>
+                            <option value=high>high</option>
+                        </select>
+                    <label for=edit-task-notes>Notes</label>
+                        <textarea id=edit-task-notes></textarea>
+                    <label for=edit-task-project>Project</label>
+                        <select id=edit-task-project required></select>
+
+                    <button type=button id=cancel-edit-task aria-label="Cancel edit">
+                        <i class="fa-solid fa-ban" aria-hidden=true></i>
+                    </button>
+
+                    <button type=submit id=save-task aria-label="Save task">
+                        <i class="fa-regular fa-circle-down" aria-hidden=true></i>
+                    </button>
+                </form>
+            </dialog>
+
+</body></html>
