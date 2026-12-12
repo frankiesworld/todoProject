@@ -29,14 +29,14 @@
             <button class="btn-dropdown nav-btn">Projects</button>
             <div class="dropdown-container">
                 <ul class="dropdown-content" id="project-list"></ul>
-                <button id="btn-add-project">Add Project</button>
+                <button id="btn-add-project"></button>
             </div>
         </nav>
     </div>
 
     <div class="content-container">
         <div id="add-task-container">
-            <button id="btn-add-task">Add Task</button>
+            <button id="btn-add-task"></button>
             <dialog id="task-dialog">
                 <form id="task-form">
                     <label for="task-name">Task name</label>
@@ -56,9 +56,12 @@
                     <label for="task-project">Project</label>
                         <select id="task-project" required></select>
 
-                    <button type="button" id="cancel-task">Cancel</button>
-                    <button type="submit">Add</button>
-
+                    <button type="button" id="cancel-task">
+                        <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                    </button>    
+                    <button type="submit" id="submit-task">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    </button>
                 </form>
             </dialog>
         </div>
@@ -72,8 +75,12 @@
         <form id="project-form">
             <label for="project-name">Project name</label>
             <input type="text" id="project-name" required>
-            <button type="button" id="cancel-project">Cancel</button>
-            <button type="submit">Add</button>
+                <button type="button" id="cancel-project" aria-label="Cancel project">
+                    <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                </button>
+                <button type="submit" id="submit-project" aria-label="Submit project">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                </button>
         </form>
     </dialog>
 
@@ -96,8 +103,13 @@
                     <label for="edit-task-project">Project</label>
                         <select id="edit-task-project" required></select>
 
-                    <button type="button" id="cancel-edit-task">Cancel</button>
-                    <button type="submit" id="save-task">Save</button>
+                    <button type="button" id="cancel-edit-task" aria-label="Cancel edit">
+                        <i class="fa-solid fa-ban" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="submit" id="save-task" aria-label="Save task">
+                        <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+                    </button>
                 </form>
             </dialog>
 </body>

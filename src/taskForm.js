@@ -8,6 +8,11 @@ function setUpAddTaskButton () {
     const taskForm = document.querySelector('#task-form');
     const cancelBtn = document.querySelector('#cancel-task');
 
+    const addTaskIcon = document.createElement('i');
+    addTaskIcon.classList.add('fa-solid', 'fa-plus');
+    addTaskBtn.appendChild(addTaskIcon);
+
+
 
     addTaskBtn.addEventListener('click', () => {
         const projectSelect = document.querySelector('#task-project');

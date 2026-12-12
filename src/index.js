@@ -40,8 +40,8 @@ todaysDate.textContent = format(new Date(), 'EEEE, MMM d');
 
 
 
-renderProjectsList();
-setUpAddProjectButton();
+renderProjectsList(showPage);
+setUpAddProjectButton(showPage);
 showPage(allTasksBtn, makeAllTasksPage);
 setUpAddTaskButton();
 setUpEditTaskDialog(); 

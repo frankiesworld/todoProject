@@ -3,7 +3,7 @@ import { createTaskCard } from "./taskCard.js";
 
 
 
-function renderProjectsList() {
+function renderProjectsList(showPage) {
     const list = document.querySelector('#project-list');
     list.innerHTML = '';
     const projects = projectManager.getProjects();
@@ -11,10 +11,12 @@ function renderProjectsList() {
         const li = document.createElement('li');
         const btn = document.createElement('button');
         btn.textContent = project.title;
+        btn.classList.add('nav-btn');
+
         btn.addEventListener('click', () => {
-            document.querySelector('#content').innerHTML = '';
-            makeProjectsPage(project);
+            showPage(btn, () => makeProjectsPage(project));
         });
+
         li.appendChild(btn);
         list.appendChild(li);
     });
@@ -22,12 +24,17 @@ function renderProjectsList() {
 }
 
 
-function setUpAddProjectButton() {
+function setUpAddProjectButton(showPage) {
     const addProjectBtn = document.querySelector('#btn-add-project');
     const dialog = document.querySelector('#project-dialog');
     const cancelDialog = document.querySelector('#cancel-project');
     const projectForm = document.querySelector('#project-form');
     const projectName = document.querySelector('#project-name');
+
+    const addProjectIcon = document.createElement('i');
+    addProjectIcon.classList.add('fa-solid', 'fa-plus');
+    addProjectBtn.appendChild(addProjectIcon);
+
 
         
     addProjectBtn.addEventListener('click', () => {
@@ -46,7 +53,7 @@ function setUpAddProjectButton() {
             return;
         
         projectManager.addProject(title);
-        renderProjectsList();
+        renderProjectsList(showPage);
         
         projectForm.reset();
         dialog.close();

@@ -26,14 +26,135 @@ body {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    border-bottom: 1px solid black;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
+
+#add-task-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+#btn-add-task {
+    width: 10%;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50px;
+    height: 2rem;   
+}
+
+#cancel-task, #submit-task {
+    background: none;
+    border-radius: 50rem;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    display: inline-grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+#cancel-task > i, #submit-task > i {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+#cancel-task:hover > i:hover {
+    border-radius: 50%;
+    color: red;
+    background-color:rgba(0, 0, 0, 0.253);
+    box-shadow: 0 0 20px rgba(192, 15, 9, 0.9);
+}
+
+#submit-task:hover > i:hover {
+    border-radius: 50%;
+    background-color:rgba(13, 194, 103, 0.253);
+    color: rgb(32, 88, 62);
+    box-shadow: 0 0 20px rgba(18, 199, 12, 0.9);
+}
+
+
+#cancel-edit-task, #save-task {
+    width: 2rem;
+    height: 2rem;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+}
+
+#cancel-edit-task:hover {
+    color: red;
+    cursor: pointer;
+}
+
+#save-task:hover {
+    color:rgb(18, 199, 33);
+    cursor: pointer;
+}
+
+#btn-add-task:hover, body:has(#task-dialog[open]) #btn-add-task {
+    background-color: rgb(61, 161, 106, 0.5);
+}
+
+
+#task-dialog[open], #edit-task-dialog[open], #project-dialog[open] {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    max-height: 20rem;
+    max-width: 20rem;
+    border: none;
+    border-radius: 30px;
+    background-color: rgb(162, 231, 211);
+    box-shadow: 0 0 20px rgba(2, 54, 2, 0.7);
+}
+
+
+#task-form, #edit-task-form {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    margin-right: 2rem;
+}
+
+label:hover {
+    box-shadow: 0 0 10px rgba(167, 18, 154, 0.5);
+    background-color:rgb(165, 238, 216);
+    border-radius: 2px;
+}
+
+textarea {
+    width: 50%;
+}
+
+input, textarea, select {
+    background-color: rgb(2, 116, 87);
+    border: none;
+    color: white;
+}
+
+input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 20px rgba(2, 54, 2, 0.7); 
+}
+
 
 .nav-container {
     display: flex;
     flex-direction: column;
     gap: 20%;
-    border: 1px solid black;
+    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.1);
+}
+
+.nav-container > h2 {
+    text-align: center;
 }
 
 .nav-btn.active {
@@ -73,15 +194,16 @@ body {
 
 
 #btn-add-project {
-    width: 50%;
+    width: 25%;
     background-color: rgba(0, 0, 0, 0.5);
     border: none;
-    border-radius: 10px;
+    border-radius: 50px;
     height: 2rem;    
 }
 
-#btn-add-project:hover {
+#btn-add-project:hover, body:has(#project-dialog[open]) #btn-add-project {
     background-color: rgb(61, 161, 106, 0.5);
+    cursor: pointer;
 }
 
 #project-list > li::marker {
@@ -97,9 +219,29 @@ body {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.8)
 }
 
-#project-list > li > button:hover {
+#project-list > li > button:hover, #project-list > li > button.active {
     background-color: rgb(61, 161, 106, 0.5);
+}
 
+#project-form {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+}
+
+#cancel-project {
+    background: none;
+    border: none;
+    color: red;
+    cursor: pointer;
+}
+
+#submit-project {
+    background: none;
+    border: none;
+    color:rgb(18, 199, 33);
+    cursor: pointer;
 }
 
 #content {
@@ -178,6 +320,21 @@ body {
     justify-content: center;
 }
 
+.delete-btn:hover {
+    background-color: red;
+}
+
+.edit-btn:hover {
+    background-color: yellow;
+    color: green;
+}
+
+.details-btn:hover {
+    background-color: rgb(82, 171, 223);
+    color: white;
+    cursor: pointer;
+}
+
 .task-checkbox {
     accent-color: rgb(18, 199, 33);
     height: 1.1rem;
@@ -185,7 +342,6 @@ body {
     flex-shrink: 0;
     cursor: pointer;
 }
-
 
 
 .content-container {
